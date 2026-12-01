@@ -1,0 +1,11 @@
+# Mushroom Town, original property game
+
+The existing XO/checkers routes are preserved. New authenticated routes under `/v2/town/` use a separate R2 `town/v1/` prefix, four seats, ready/start lobby, and revision/epoch conditional writes. GET `rooms` reveals names, seats, connection status and occupancy, not bearer digests. POST `join`, `solo`, `poll`, `action`, `leave` require a per-browser random bearer token. Solo uses a separate token-scoped match UUID and never occupies A/B/C.
+
+The server generates dice/events with unbiased `crypto.getRandomValues`; client-supplied outcomes and balances are ignored. Every accepted action is validated against the current revision and epoch. An action UUID deduplicates the member's most recent action. Server-side bots and 90-second turn timeouts advance when a connected player polls, with conditional-write guards against concurrent automation. This is HTTPS polling, not WebSocket or an unattended scheduled service.
+
+Rules: 20 original tiles, 1500 starting fictional coins, 200 salary passing start, 120 bonus, 90 tax, fixed property rent, buy/pass and end-turn phases. No houses, auctions, trading, loans, group-rent multiplier, or real-money exchange. Cash shortages automatically liquidate owned properties to the bank at their purchase price, in board order; insufficient net assets causes bankruptcy. After 5/10/15 complete player cycles, cash plus purchase value of property determines the winners, including ties. Surrender forfeits cash and property. Player identities cannot be replaced in a started match.
+
+Waiting players expire after 45 seconds without heartbeat. Started matches preserve seats and game state; online presence is still 45 seconds. The same browser can resume using its locally stored bearer token and session metadata. Stored matches expire logically after 24 hours with no activity. Clearing browser data loses that anonymous identity. Leaving during a match is surrender, not a temporary disconnect.
+
+Validation: `node tests/town.test.mjs`; build with `bash scripts/build.sh`; validate bundle with `node scripts/validate-artifact.mjs`. Browser rules and worker rules share the same engine source; the browser only renders, the server is authoritative.
