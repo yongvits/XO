@@ -5,3 +5,21 @@
 /* Keep the greeting readable without distorting the illustration. */
 .hero-copy{width:72%;background:linear-gradient(90deg,#f6f2e9 62%,#f6f2e9ee 84%,#f6f2e900)}
 @media(max-width:700px){.hero-copy{width:75%}.hero h1{font-size:30px}.hero p{font-size:13px}}
+
+/* A shared illustration sheet keeps the board, pawns and purchase card consistent. */
+.town-art-icon{display:block;aspect-ratio:1;background:url('./town-pieces.webp') no-repeat;background-size:600% 400%;pointer-events:none}
+.tile>.town-art-icon{width:clamp(17px,calc(10vw - 13px),46px);flex:none}
+.tile{padding:1px 1px 2px;border-top-width:3px}
+@supports (height:1cqh){.tile{container-type:size}.tile>.town-art-icon{width:min(82cqw,calc(100cqh - 2.7em),49px);font-size:9px}}
+.tile.owned{border-bottom-width:3px}
+.tile.owned .price{color:var(--owner);font-weight:800}
+.board-pawn{position:absolute;top:0;left:0;z-index:3;aspect-ratio:1;pointer-events:none;transition:transform 85ms linear;filter:drop-shadow(0 1px 1px #44341a99) drop-shadow(0 0 1px white)}
+.board-pawn .town-art-icon,.avatar .town-art-icon{width:100%}
+.avatar:has(.town-art-icon){background:color-mix(in srgb,var(--seat) 14%,#fff);box-shadow:inset 0 -2px var(--seat)}
+#tile-detail>.town-art-icon{width:106px;margin:0 auto 8px}
+.purchase-card{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;background:radial-gradient(ellipse,#fffbed 24%,#f9f3ddf5 62%,#e4e9cbd9);animation:shop-reveal .4s ease-out both}
+.purchase-card>.town-art-icon{width:min(46%,112px);filter:drop-shadow(0 5px 3px #69452d22);animation:shop-pop .52s cubic-bezier(.16,.85,.32,1.15) both}
+.purchase-card strong,.purchase-card small{max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.purchase-card small{color:var(--seat);font-weight:700}
+@keyframes shop-pop{0%{opacity:0;transform:translateY(15px) scale(.55)}72%{transform:translateY(-3px) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes shop-reveal{from{opacity:0}to{opacity:1}}
